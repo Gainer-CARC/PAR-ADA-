@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PAR-ADA System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px;
+    background: #e6e6e6;
+}
+
+.logo img {
+    height: 100px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.nav-links a:hover {
+    font-weight: bold;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    background: url('background.png') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 60, 120, 0.6);
+    top: 0;
+    left: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    color: white;
+    width: 90%;
+}
+
+/* SIGN IN */
+#signin-page h1 {
+    font-size: 70px;
+    text-align: center;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+.form-group label {
+    width: 150px;
+    font-size: 20px;
+    text-align: right;
+    margin-right: 20px;
+}
+
+.input-wrapper {
+    display: flex;
+}
+
+.input-wrapper input,
+.input-wrapper select {
+    padding: 12px;
+    border: none;
+    outline: none;
+}
+
+.input-wrapper button {
+    width: 50px;
+    border: none;
+    background: #cfcfcf;
+    cursor: pointer;
+}
+
+.signin-btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #2f5f7f;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.cta-btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #6aa0d8;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.cta-btn:hover {
+    background: #4f84b8;
+}
+
+/* REGISTER PAGE */
+#register-page {
+    display: none;
+}
+
+.form-container {
+    display: flex;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.left-form {
+    width: 50%;
+}
+
+.right-form {
+    width: 40%;
+}
+
+.disclaimer {
+    background: rgba(0,0,0,0.4);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <img src="logo.png">
+    </div>
+
+    <div class="nav-links">
+        <a onclick="showSignIn()">SIGN-IN</a>
+        <a onclick="showRegister()">REGISTER</a>
+    </div>
+</div>
+
+<!-- SIGN IN PAGE -->
+<div class="hero" id="signin-page">
+<div class="hero-content">
+
+    <h1>SIGN-IN</h1>
+
+    <div class="form-group">
+        <label>Email:</label>
+        <div class="input-wrapper">
+            <input type="text" id="email" placeholder="email@gmail.com">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Password:</label>
+        <div class="input-wrapper">
+            <input type="password" id="password" placeholder="********">
+        </div>
+    </div>
+
+    <center>
+        <button class="signin-btn" onclick="signIn()">Sign In</button>
+
+        <!-- REPLACED BUTTON -->
+        <button class="cta-btn" onclick="showRegister()">Irehistro ang Paradahan</button>
+
+        <div id="message" style="margin-top:10px;"></div>
+    </center>
+
+</div>
+</div>
+
+<!-- REGISTER PAGE -->
+<div class="hero" id="register-page">
+<div class="hero-content">
+
+    <h1 style="text-align:center;">IREHISTRO ANG PARADAHAN</h1>
+
+    <div class="form-container">
+
+        <!-- LEFT -->
+        <div class="left-form">
+
+            <div class="form-group">
+                <label>Pangalan:</label>
+                <div class="input-wrapper">
+                    <input type="text" placeholder="Last Name">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Email:</label>
+                <div class="input-wrapper">
+                    <input type="text" id="regEmail" placeholder="email@gmail.com">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Password:</label>
+                <div class="input-wrapper">
+                    <input type="password" id="regPassword" placeholder="********">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right-form">
+
+            <div class="disclaimer">
+                <h3>DISCLAIMER:</h3>
+                <p>
+                    Sa pagrehistro, sumasang-ayon ang gumagamit na ang impormasyong ibibigay ay tama at totoo.
+                </p>
+
+                <button class="cta-btn" onclick="finishRegister()">Irehistro</button>
+                <button class="cta-btn" onclick="showSignIn()">Back</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+<script>
+// SWITCH PAGES
+function showRegister() {
+    document.getElementById("signin-page").style.display = "none";
+    document.getElementById("register-page").style.display = "flex";
+}
+
+function showSignIn() {
+    document.getElementById("signin-page").style.display = "flex";
+    document.getElementById("register-page").style.display = "none";
+}
+
+// SIGN IN
+function signIn() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let savedEmail = localStorage.getItem("userEmail");
+    let savedPassword = localStorage.getItem("userPassword");
+
+    let message = document.getElementById("message");
+
+    if (email === "" || password === "") {
+        message.style.color = "yellow";
+        message.innerText = "Pakilagay ang lahat ng fields.";
+        return;
+    }
+
+    if (email === savedEmail && password === savedPassword) {
+        message.style.color = "lightgreen";
+        message.innerText = "Matagumpay na pag-login!";
+    } else {
+        message.style.color = "red";
+        message.innerText = "Maling email o password.";
+    }
+}
+
+// REGISTER
+function finishRegister() {
+    let email = document.getElementById("regEmail").value;
+    let password = document.getElementById("regPassword").value;
+
+    if (email === "" || password === "") {
+        alert("Pakilagay ang email at password.");
+        return;
+    }
+
+    // SAVE ACCOUNT
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("userPassword", password);
+
+    alert("Registered successfully!");
+
+    // AUTO RETURN TO LOGIN
+    showSignIn();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PAR-ADA Search</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: #e6e6e6;
+}
+
+.logo img {
+    height: 70px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+}
+
+.nav-links a:hover {
+    font-weight: bold;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    background: url('background.png') no-repeat center center/cover;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 140px; /* space below navbar */
+}
+
+/* OVERLAY */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 60, 120, 0.5);
+    top: 0;
+    left: 0;
+}
+
+/* CONTENT */
+.content {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 1200px;
+}
+
+/* SEARCH */
+.search-box {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    font-size: 18px;
+}
+
+.search-box button {
+    background: #f4b400;
+    border: none;
+    padding: 15px 20px;
+    cursor: pointer;
+}
+
+/* GLASS */
+.glass {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 20px;
+    min-height: 300px; /* prevents jumping */
+}
+
+/* CARD */
+.card {
+    display: flex;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* LEFT */
+.card-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+}
+
+/* COLORS */
+.green { background: #a6df2f; }
+.yellow { background: #f2d35e; }
+
+/* ICON */
+.icon {
+    font-size: 50px;
+}
+
+/* TEXT */
+.card-text h2 {
+    font-size: 26px;
+}
+
+.card-text p {
+    font-size: 16px;
+}
+
+/* FEE */
+.fee {
+    margin-top: 10px;
+    background: #eee;
+    padding: 6px;
+    border-radius: 20px;
+    width: 250px;
+    text-align: center;
+}
+
+/* RIGHT */
+.card-right {
+    width: 200px;
+    background: #6aa0d8;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-right h1 {
+    font-size: 40px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .card {
+        flex-direction: column;
+    }
+
+    .card-right {
+        width: 100%;
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="home.html">
+        <div class="logo">
+            <img src="logo.png">
+        </div>
+    </a>
+
+    <div class="nav-links">
+        <a href="home.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="signin.html">SIGN-IN</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+<div class="content">
+
+    <!-- SEARCH -->
+    <div class="search-box">
+        <input type="text" placeholder="Search location...">
+        <button>🔍</button>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="glass">
+
+        <!-- CARD 1 -->
+        <div class="card">
+            <div class="card-left green">
+                <div class="icon">🏢</div>
+                <div class="card-text">
+                    <h2>PSHS-CARCBC</h2>
+                    <p>Lime Kiln, Irisan Rd.</p>
+                    <div class="fee">Parking Fee: 0</div>
+                </div>
+            </div>
+
+            <div class="card-right">
+                <p>Bakante:</p>
+                <h1 id="pshsBakante">0</h1>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="card">
+            <div class="card-left yellow">
+                <div class="icon">🏢</div>
+                <div class="card-text">
+                    <h2>PLACE #2</h2>
+                    <p>Lime Kiln, Irisan Rd.</p>
+                    <div class="fee">Parking Fee: 0</div>
+                </div>
+            </div>
+
+            <div class="card-right">
+                <p>Bakante:</p>
+                <h1>2</h1>
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+
+<script>
+// NAVIGATION
+
+
+// LOAD DATA
+function refreshBakante() {
+    let remaining = localStorage.getItem("pshs_slots");
+    if (remaining === null) remaining = 0;
+
+    let el = document.getElementById("pshsBakante");
+    el.innerText = remaining;
+
+    let value = parseInt(remaining);
+    let card = el.closest(".card").querySelector(".card-left");
+
+    if (value < 10) {
+        card.style.background = "#ff6b6b";
+    } else if (value < 20) {
+        card.style.background = "#f4d35e";
+    } else {
+        card.style.background = "#a6df2f";
+    }
+}
+
+refreshBakante();
+setInterval(refreshBakante, 500);
+
+// SEARCH
+function performSearch() {
+    let input = document.querySelector(".search-box input").value.toLowerCase().trim();
+    let cards = document.querySelectorAll(".card");
+    let glass = document.querySelector(".glass");
+
+    let oldMsg = document.getElementById("invalidMsg");
+    if (oldMsg) oldMsg.remove();
+
+    let found = false;
+
+    cards.forEach(card => {
+        let title = card.querySelector("h2").innerText.toLowerCase();
+
+        // ONLY match title (not full text)
+        if (title.includes(input)) {
+            card.style.display = "flex";
+            found = true;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    // SPECIAL CASE: "irisan" → only PSHS
+    if (input === "irisan") {
+        cards.forEach(card => card.style.display = "none");
+
+        let pshsCard = document.querySelector(".card h2");
+        pshsCard.closest(".card").style.display = "flex";
+
+        found = true;
+    }
+
+    if (!found) {
+        let msg = document.createElement("div");
+        msg.id = "invalidMsg";
+        msg.style.color = "white";
+        msg.style.textAlign = "center";
+        msg.style.padding = "20px";
+        msg.style.fontSize = "20px";
+        msg.innerText = "No results found";
+
+        glass.appendChild(msg);
+    }
+}
+
+// EVENTS
+document.querySelector(".search-box button").addEventListener("click", performSearch);
+
+document.querySelector(".search-box input").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") performSearch();
+});
+function loadParkingInfo() {
+    let inst = localStorage.getItem("inst");
+    let pref = localStorage.getItem("pref");
+    let loc = localStorage.getItem("loc");
+    let fee = localStorage.getItem("fee");
+
+    // APPLY VALUES IF THEY EXIST
+    if (pref) document.querySelector(".card-text h2").innerText = pref;
+    if (loc) document.querySelector(".card-text p").innerText = loc;
+    if (fee) document.querySelector(".fee").innerText = "Parking Fee: " + fee;
+}
+let maxSlots = localStorage.getItem("slots");
+if (maxSlots === null) maxSlots = 30;
+
+let remaining = localStorage.getItem("pshs_slots");
+if (remaining === null) remaining = 0;
+
+// Example display:
+document.getElementById("pshsBakante").innerText = remaining + " / " + maxSlots;
+// RUN ON LOAD
+loadParkingInfo();
+</script>
+
+</body>
+</html>
